@@ -1,0 +1,7 @@
+package com.tomato.live.controller;
+import com.tomato.live.entity.*; import com.tomato.live.repository.*; import com.tomato.live.management.Access; import org.springframework.security.core.Authentication; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/customer") public class CustomerController {private final CustomerRepository customers;private final CustomerOrderRepository orders;public CustomerController(CustomerRepository c,CustomerOrderRepository o){customers=c;orders=o;} private Customer own(Authentication a){Access.role(a,"CUSTOMER");return customers.findByUserEmail(a.getName()).orElseThrow();}
+ @GetMapping("/profile") public Customer profile(Authentication a){return own(a);} @PutMapping("/profile") public Customer update(@RequestBody Customer q,Authentication a){Customer c=own(a);c.setAddress(q.getAddress());c.setLatitude(q.getLatitude());c.setLongitude(q.getLongitude());return c;}
+ @GetMapping("/orders") public List<CustomerOrder> history(Authentication a){return orders.findAll().stream().filter(o->o.getCustomer().getId().equals(own(a).getId())).toList();}
+ @GetMapping("/orders/{id}") public CustomerOrder order(@PathVariable Long id,Authentication a){Customer c=own(a);CustomerOrder o=orders.findById(id).orElseThrow();if(!o.getCustomer().getId().equals(c.getId()))throw new org.springframework.security.access.AccessDeniedException("Not your order");return o;}
+}

@@ -1,0 +1,1 @@
+package com.tomato.live.dto; import jakarta.validation.constraints.*; public record ProvisionRequest(@NotBlank @Email String email,@NotBlank @Size(min=8) String password,@NotBlank String name,@NotBlank String address,@NotNull Double latitude,@NotNull Double longitude,String phone,String restaurantName,Integer capacity){}

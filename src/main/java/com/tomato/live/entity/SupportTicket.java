@@ -1,0 +1,7 @@
+package com.tomato.live.entity;
+import jakarta.persistence.*; import java.time.LocalDateTime;
+@Entity @Table(name="support_tickets") public class SupportTicket {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @ManyToOne(optional=false) @JoinColumn(name="customer_id") private Customer customer; @ManyToOne @JoinColumn(name="order_id") private CustomerOrder order;
+ @Column(nullable=false) private String subject; @Column(nullable=false,length=3000) private String message; @Column(nullable=false) private String status="OPEN"; private String adminResponse; private LocalDateTime createdAt=LocalDateTime.now(); private LocalDateTime updatedAt=LocalDateTime.now();
+ public Long getId(){return id;} public void setId(Long v){id=v;} public Customer getCustomer(){return customer;} public void setCustomer(Customer v){customer=v;} public CustomerOrder getOrder(){return order;} public void setOrder(CustomerOrder v){order=v;} public String getSubject(){return subject;} public void setSubject(String v){subject=v;} public String getMessage(){return message;} public void setMessage(String v){message=v;} public String getStatus(){return status;} public void setStatus(String v){status=v;updatedAt=LocalDateTime.now();} public String getAdminResponse(){return adminResponse;} public void setAdminResponse(String v){adminResponse=v;updatedAt=LocalDateTime.now();} public LocalDateTime getCreatedAt(){return createdAt;}
+}

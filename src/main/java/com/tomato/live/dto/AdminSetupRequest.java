@@ -1,0 +1,1 @@
+package com.tomato.live.dto; import jakarta.validation.constraints.*; public record AdminSetupRequest(@NotBlank String setupKey,@NotBlank @Email String email,@NotBlank @Size(min=8) String password,@NotBlank String name){}

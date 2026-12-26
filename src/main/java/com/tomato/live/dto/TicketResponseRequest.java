@@ -1,0 +1,1 @@
+package com.tomato.live.dto; import jakarta.validation.constraints.*; public record TicketResponseRequest(@NotBlank String status,String adminResponse){}

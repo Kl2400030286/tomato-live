@@ -1,0 +1,3 @@
+package com.tomato.live.repository;
+import com.tomato.live.entity.Rider; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.data.jpa.repository.Lock; import org.springframework.data.jpa.repository.Query; import org.springframework.data.repository.query.Param; import java.time.LocalDateTime; import java.util.*; import jakarta.persistence.LockModeType;
+public interface RiderRepository extends JpaRepository<Rider,Long>{ List<Rider> findByActiveTrueAndLastSeenAtAfter(LocalDateTime time); Optional<Rider> findByUserEmail(String email); @Lock(LockModeType.PESSIMISTIC_WRITE) @Query("select r from Rider r where r.id=:id") Optional<Rider> findByIdForUpdate(@Param("id") Long id); }

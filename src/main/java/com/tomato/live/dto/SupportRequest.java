@@ -1,0 +1,1 @@
+package com.tomato.live.dto; import jakarta.validation.constraints.*; public record SupportRequest(@NotBlank String subject,@NotBlank String message,Long orderId){}

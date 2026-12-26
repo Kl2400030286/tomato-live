@@ -1,0 +1,1 @@
+package com.tomato.live.dto; import jakarta.validation.constraints.*; import java.math.BigDecimal; public record MenuItemRequest(@NotBlank String name,String description,@NotNull @DecimalMin("0.01") BigDecimal price,String category,Boolean available){}
